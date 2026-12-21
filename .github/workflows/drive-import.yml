@@ -1,0 +1,26 @@
+name: Load Google Form files from Drive
+on:
+  schedule:
+    - cron: "23 * * * *"   # every hour; also keeps a free Supabase project awake
+  workflow_dispatch:        # lets you run it now from the Actions tab
+concurrency:
+  group: drive-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: importer/requirements.txt
+      - run: pip install -r importer/requirements.txt
+      - name: Load new and changed files
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python importer/drive_import.py

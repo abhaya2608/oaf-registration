@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Event admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <h1>Sign in</h1>
+  <label class="field">Email address <input id="loginEmail" type="email" autocomplete="username" required></label>
+  <label class="field">Password <input id="loginPass" type="password" autocomplete="current-password" required></label>
+  <span class="err" id="loginErr"></span>
+  <button class="primary" id="loginBtn">Sign in</button>
+</form>
+
+<div id="app" class="admin" hidden>
+  <header class="topbar">
+    <h1 id="title"></h1>
+    <button class="quiet" id="signout">Sign out</button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="reports" aria-selected="true">Reports</button>
+    <button role="tab" data-tab="checkin" aria-selected="false">Registrations and check-in</button>
+    <button role="tab" data-tab="events" aria-selected="false">Events</button>
+  </nav>
+  <div id="notice" class="banner" role="alert" hidden></div>
+
+  <section id="tab-reports">
+    <div class="filters">
+      <label class="field">Event <select id="rEvent"></select></label>
+      <div class="seg" role="group" aria-label="Count people who">
+        <button data-basis="registered" aria-pressed="true">Registered</button>
+        <button data-basis="attended" aria-pressed="false">Attended</button>
+      </div>
+      <button class="add" id="csv">Export CSV</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kFam">0</b><span>Families</span></div>
+      <div class="kpi"><b id="kPeople">0</b><span>People</span></div>
+      <div class="kpi"><b id="kAdults">0</b><span>Adults (18+)</span></div>
+      <div class="kpi"><b id="kKids">0</b><span>Children (under 18)</span></div>
+    </div>
+    <p class="count" id="rNote" hidden></p>
+    <div id="rEmpty" class="empty" hidden></div>
+    <div id="charts" class="charts"></div>
+  </section>
+
+  <section id="tab-checkin" hidden>
+    <div class="filters">
+      <label class="field">Event <select id="cEvent"></select></label>
+      <label class="field">Find a name or email <input id="cSearch" type="search"></label>
+    </div>
+    <p class="count" id="cCount"></p>
+    <div id="families"></div>
+  </section>
+
+  <section id="tab-events" hidden>
+    <form id="newEvent" class="newevent">
+      <label class="field">Event name <input id="eTitle" required maxlength="200"></label>
+      <label class="field">Date <input id="eDate" type="date" required></label>
+      <label class="field">Location <span class="opt">(optional)</span> <input id="eLoc" maxlength="200"></label>
+      <button class="primary">Create event</button>
+    </form>
+    <div id="eventList"></div>
+    <h2 class="subhead">Google Drive imports</h2>
+    <p class="count">Each file in the Drive folder is checked every hour. A changed file is loaded again; families are matched by email, so nobody is counted twice.</p>
+    <div id="importList"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

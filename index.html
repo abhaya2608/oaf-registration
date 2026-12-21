@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="form-page">
+<main class="sheet">
+  <header class="masthead">
+    <p class="org" id="org"></p>
+    <h1>Who's coming to the event?</h1>
+    <p class="lede">Register once for your whole family. It takes about a minute.</p>
+  </header>
+
+  <div id="notice" class="banner" role="alert" hidden></div>
+
+  <form id="form" novalidate hidden>
+    <section>
+      <h2>Your event</h2>
+      <label class="field">Event
+        <select id="event" required></select>
+        <span class="err" data-for="event"></span>
+      </label>
+    </section>
+
+    <section>
+      <h2>How we reach you</h2>
+      <div class="two">
+        <label class="field">Email address
+          <input id="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+          <span class="err" data-for="email"></span>
+        </label>
+        <label class="field">Phone <span class="opt">(optional)</span>
+          <input id="phone" type="tel" autocomplete="tel" maxlength="40">
+        </label>
+      </div>
+      <!-- Left empty by people; filled in by spam bots. -->
+      <div class="trap" aria-hidden="true">
+        <label>Leave this empty <input id="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everyone attending</h2>
+      <p class="hint">Include yourself. Enter each person's age on the day of the event.</p>
+      <ol id="people" class="people"></ol>
+      <button type="button" id="add" class="add">Add another person</button>
+    </section>
+
+    <section>
+      <label class="consent">
+        <input id="consent" type="checkbox" required>
+        <span>I agree that <span id="orgInline"></span> may store these details, including those of the children listed, to organise this event and report on attendance. I have permission to share the details of everyone listed.<span id="contactLine"></span></span>
+      </label>
+      <span class="err" data-for="consent"></span>
+    </section>
+
+    <div class="submitbar">
+      <p id="tally" aria-live="polite"></p>
+      <button type="submit" id="submit" class="primary">Register family</button>
+    </div>
+  </form>
+
+  <section id="done" class="done" hidden tabindex="-1">
+    <h2>You're registered</h2>
+    <p id="doneText"></p>
+    <button type="button" id="again" class="add">Register another family</button>
+  </section>
+</main>
+
+<template id="personTpl">
+  <li class="person">
+    <div class="person-head">
+      <h3></h3>
+      <button type="button" class="remove">Remove</button>
+    </div>
+    <div class="person-grid">
+      <label class="field name">Full name
+        <input class="p-name" required maxlength="120" autocomplete="off">
+        <span class="err"></span>
+      </label>
+      <label class="field gender">Gender
+        <select class="p-gender" required>
+          <option value="">Choose</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+        <span class="err"></span>
+      </label>
+      <label class="field age">Age
+        <input class="p-age" type="number" inputmode="numeric" min="0" max="120" step="1" required>
+        <span class="err"></span>
+      </label>
+    </div>
+  </li>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="form.js"></script>
+</body>
+</html>
