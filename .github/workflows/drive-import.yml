@@ -18,6 +18,10 @@ jobs:
           cache: pip
           cache-dependency-path: importer/requirements.txt
       - run: pip install -r importer/requirements.txt
+      - name: Test database connection
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python -c "import psycopg, os; psycopg.connect(os.environ['DATABASE_URL'], autocommit=True).close(); print('Database connection OK')"
       - name: Load new and changed files
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
