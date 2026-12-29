@@ -344,10 +344,11 @@
         e.registration_open = !e.registration_open;
         renderEvents();
       });
+      const eventLink = formLink + "?event=" + e.id;
       const copy = el("button", { className: "quiet", type: "button", textContent: "Copy form link" });
       copy.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(formLink); copy.textContent = "Link copied"; }
-        catch (_) { notify("Form link: " + formLink); }
+        try { await navigator.clipboard.writeText(eventLink); copy.textContent = "Link copied"; }
+        catch (_) { notify("Form link: " + eventLink); }
       });
       const del = confirmButton("Delete", n ? "Also deletes " + n + " registrations. Select again" : "Select again to delete", async () => {
         const { error } = await db.from("events").delete().eq("id", e.id);

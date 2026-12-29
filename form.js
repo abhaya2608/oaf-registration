@@ -6,7 +6,7 @@
     auth: { persistSession: false, autoRefreshToken: false }
   });
 
-  const org = cfg.organisationName || "OAF";
+  const org = cfg.organisationName || "Odia Association of Finland";
   $("org").textContent = org;
   $("orgInline").textContent = org;
   document.title = org + " event registration";
@@ -120,18 +120,23 @@
       showBanner("The registration form couldn't load. Refresh the page to try again.");
       return;
     }
-    if (!data.length) {
+
+    const preselect = new URLSearchParams(location.search).get("event");
+    const events = preselect ? data.filter((e) => e.id === preselect) : data;
+
+    if (!events.length) {
       showBanner("Registration isn't open for any events right now. Check back closer to the next event.");
       return;
     }
     const sel = $("event");
     sel.replaceChildren();
     const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeZone: "UTC" });
-    if (data.length > 1) sel.add(new Option("Choose an event", ""));
-    data.forEach((e) => {
+    if (!preselect && events.length > 1) sel.add(new Option("Choose an event", ""));
+    events.forEach((e) => {
       const when = fmt.format(new Date(e.event_date + "T00:00:00Z"));
       sel.add(new Option(e.title + ", " + when + (e.location ? ", " + e.location : ""), e.id));
     });
+    if (preselect) sel.style.display = "none";
     $("form").hidden = false;
   }
 
